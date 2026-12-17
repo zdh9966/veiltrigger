@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VeilTrigger — 密封触发 Agent</title>
+<meta name="description" content="Meme 可以公开，你的下单意图不必提前公开。">
+<style>
+:root{--bg:#07090d;--panel:#10141c;--panel2:#151b26;--line:#263143;--text:#f4f7fb;--muted:#9aa8ba;--accent:#f0b90b;--green:#2ebd85;--red:#f6465d}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:radial-gradient(900px 500px at 80% -10%,#2a2103 0,transparent 60%),var(--bg);color:var(--text)}
+a{color:inherit}.wrap{max-width:1180px;margin:auto;padding:28px 20px 70px}
+nav{display:flex;justify-content:space-between;align-items:center;gap:16px}.logo{font-weight:900;letter-spacing:.02em;font-size:22px}.logo span{color:var(--accent)}
+.pill{border:1px solid var(--line);border-radius:999px;padding:8px 12px;color:var(--muted);font-size:13px}
+.hero{padding:72px 0 42px;display:grid;grid-template-columns:1.15fr .85fr;gap:34px;align-items:center}
+h1{font-size:clamp(42px,7vw,82px);line-height:.98;margin:0 0 22px;letter-spacing:-.04em}h1 em{font-style:normal;color:var(--accent)}
+.lead{font-size:20px;line-height:1.65;color:#c8d2df;max-width:680px}.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+button{border:0;border-radius:12px;padding:14px 20px;font-weight:800;cursor:pointer;font-size:15px}.primary{background:var(--accent);color:#111}.ghost{background:transparent;color:var(--text);border:1px solid var(--line)}
+.card{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);border-radius:22px;padding:24px;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+.card h2{margin:0 0 6px;font-size:24px}.sub{color:var(--muted);line-height:1.55}
+label{display:block;font-size:13px;color:var(--muted);margin:16px 0 7px}input,select{width:100%;background:#0a0e15;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:13px 14px;font-size:15px;outline:none}input:focus,select:focus{border-color:var(--accent)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{width:100%;margin-top:20px}
+.hash{word-break:break-all;background:#0a0e15;border:1px dashed #3a465c;border-radius:12px;padding:12px;color:#c9d6e8;font-family:ui-monospace,monospace;font-size:12px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:28px 0}.step b{color:var(--accent)}
+section{margin-top:54px}h2.big{font-size:36px;margin:0 0 18px;letter-spacing:-.02em}
+table{width:100%;border-collapse:collapse;overflow:hidden;border-radius:16px}th,td{padding:15px;border:1px solid var(--line);text-align:left;vertical-align:top}th{background:#171e2a}td{color:#c8d2df;background:rgba(16,20,28,.72)}
+.intent{display:flex;justify-content:space-between;gap:14px;border:1px solid var(--line);border-radius:16px;padding:16px;margin-top:12px;background:#0d121b}.intent small{color:var(--muted);display:block;margin-top:5px;word-break:break-all}
+.status{color:var(--green);font-weight:800;white-space:nowrap}.warn{color:#ffd166}.price{font-size:42px;font-weight:900}.price small{font-size:15px;color:var(--muted)}
+footer{margin-top:70px;color:var(--muted);border-top:1px solid var(--line);padding-top:24px;line-height:1.7}
+@media(max-width:860px){.hero,.grid{grid-template-columns:1fr}.row{grid-template-columns:1fr}.hero{padding-top:42px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><div class="logo">Veil<span>Trigger</span></div><div class="pill">BNB Chain Privacy Hackathon · NEAR Intents</div></nav>
+
+<header class="hero">
+<div>
+<h1>Meme 可以公开，<br><em>下单意图不必。</em></h1>
+<p class="lead">把买入目标、金额和触发条件先加密封存。名人发帖、新币上线或价格到线时，Agent 才释放执行。别人能验证规则，却不能提前抄你的作业。</p>
+<div class="cta"><button class="primary" onclick="document.getElementById('create').scrollIntoView({behavior:'smooth'})">创建密封意图</button><button class="ghost" onclick="document.getElementById('privacy').scrollIntoView({behavior:'smooth'})">查看隐私边界</button></div>
+</div>
+
+<div class="card" id="create">
+<h2>创建密封意图</h2>
+<p class="sub">演示版只在你的浏览器里加密和保存，不连接钱包、不真实买入。</p>
+<label>目标代币 / 合约</label>
+<input id="target" placeholder="例如：0x... 或代币名称">
+<div class="row">
+<div><label>战备金额（USDT）</label><input id="amount" type="number" min="1" placeholder="100"></div>
+<div><label>触发方式</label><select id="trigger"><option>名人发帖后</option><option>新币上线后</option><option>价格到达目标</option><option>流动性达到目标</option></select></div>
+</div>
+<label>触发条件</label>
+<input id="condition" placeholder="例如：@elonmusk 发帖且新币流动性 ≥ 50 BNB">
+<button class="primary full" id="seal">加密封存意图</button>
+<p class="sub" id="msg">封存后只展示哈希承诺，不展示明文。</p>
+<div class="hash" id="hash">等待封存…</div>
+</div>
+</header>
+
+<div class="grid">
+<div class="card step"><b>01 · 封存</b><h3>意图先加密</h3><p class="sub">目标、金额、条件在客户端加密，链上只放哈希承诺。</p></div>
+<div class="card step"><b>02 · 等待</b><h3>Agent 盯触发</h3><p class="sub">监控 X、新币上线、流动性和价格，不提前暴露策略。</p></div>
+<div class="card step"><b>03 · 执行</b><h3>触发后释放</h3><p class="sub">通过保密余额和一次性执行地址完成交易，生成可验证回执。</p></div>
+</div>
+
+<section>
+<h2 class="big">我的密封意图</h2>
+<div id="list"><p class="sub">还没有意图。先在上面封存一条。</p></div>
+</section>
+
+<section id="privacy">
+<h2 class="big">隐私边界说清楚</h2>
+<table>
+<tr><th>信息</th><th>公众能看到</th><th>VeilTrigger 能看到</th></tr>
+<tr><td>目标代币与触发条件</td><td>触发前看不到明文，只看到哈希</td><td>加密封存，触发时解密执行</td></tr>
+<tr><td>战备金额</td><td>保密余额阶段不公开</td><td>用于报价与风控</td></tr>
+<tr><td>最终买入</td><td>链上交易最终公开</td><td>生成执行回执</td></tr>
+<tr><td>钱包关系</td><td>尽量用一次性执行地址降低关联</td><td>不托管私钥</td></tr>
+</table>
+<p class="sub warn">我们不承诺“完全隐身”。最终链上买入仍会公开，入金和出金也可能被时间与金额关联。VeilTrigger 隐藏的是触发前的意图。</p>
+</section>
+
+<section>
+<h2 class="big">收费方式</h2>
+<div class="grid">
+<div class="card"><h3>Free</h3><div class="price">$0</div><p class="sub">每月 3 条密封意图，手动确认执行。</p></div>
+<div class="card"><h3>Pro</h3><div class="price">$19<small>/月</small></div><p class="sub">不限意图、名人发帖触发、优先执行。</p></div>
+<div class="card"><h3>Trader</h3><div class="price">$49<small>/月</small></div><p class="sub">多钱包、API、团队策略与高级风控。</p></div>
+</div>
+<p class="sub">执行费目标 0.60%，其中包含路由与服务成本。真实交易前必须由用户确认授权额度。</p>
+</section>
+
+<footer>VeilTrigger 是隐私意图执行原型。演示版不托管资产、不保存私钥、不自动真实买入。参赛方向：BNB Chain Privacy Hackathon — NEAR Intents Confidential Intents。</footer>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const enc=new TextEncoder();
+const hex=buf=>[...new Uint8Array(buf)].map(x=>x.toString(16).padStart(2,'0')).join('');
+const b64=buf=>btoa(String.fromCharCode(...new Uint8Array(buf)));
+async function sealIntent(){
+ const data={target:$('target').value.trim(),amount:$('amount').value,trigger:$('trigger').value,condition:$('condition').value.trim(),createdAt:new Date().toISOString(),salt:crypto.randomUUID()};
+ if(!data.target||!data.amount||!data.condition){$('msg').textContent='目标、金额、触发条件都要填。';return}
+ const plain=enc.encode(JSON.stringify(data));
+ const digest=await crypto.subtle.digest('SHA-256',plain);
+ const key=await crypto.subtle.generateKey({name:'AES-GCM',length:256},true,['encrypt']);
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,plain);
+ const item={id:crypto.randomUUID().slice(0,8),commitment:'0x'+hex(digest),ciphertext:b64(cipher),iv:b64(iv),trigger:data.trigger,createdAt:data.createdAt,status:'已密封 · 等待触发'};
+ const all=JSON.parse(localStorage.getItem('veiltrigger-intents')||'[]');all.unshift(item);localStorage.setItem('veiltrigger-intents',JSON.stringify(all));
+ $('hash').textContent='Commitment: '+item.commitment;
+ $('msg').textContent='已封存。页面只保存密文和哈希，不保存明文目标。';
+ $('target').value='';$('amount').value='';$('condition').value='';render();
+}
+function render(){
+ const all=JSON.parse(localStorage.getItem('veiltrigger-intents')||'[]');
+ $('list').innerHTML=all.length?all.map(x=>`<div class="intent"><div><b>意图 #${x.id}</b> · ${x.trigger}<small>${x.commitment}</small><small>${new Date(x.createdAt).toLocaleString()}</small></div><div class="status">${x.status}</div></div>`).join(''):'<p class="sub">还没有意图。先在上面封存一条。</p>';
+}
+$('seal').onclick=sealIntent;render();
+</script>
+</body>
+</html>
